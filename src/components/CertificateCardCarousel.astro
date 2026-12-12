@@ -6,29 +6,29 @@ const { title, category, id, link, mainPic, imgs, eagerLoading } = Astro.props;
 <div class="customCard card text-center m-2">
   <div class="card-body">
     <h5 class="card-title">{title}</h5>
-    {
-      eagerLoading ? (
-        <Image
-          src={mainPic}
-          alt={`Certificato ${title}`}
-          class="card-img w-100 h-auto"
-          loading="eager"
-        />
-      ) : (
-        <Image
-          src={mainPic}
-          alt={`Certificato ${title}`}
-          class="card-img w-100 h-auto"
-        />
-      )
-    }
+    {eagerLoading ? (
+      <Image
+        src={mainPic}
+        alt={`Certificato ${title}`}
+        class="card-img w-100 h-auto"
+        loading="eager"
+      />
+    ) : (
+      <Image
+        src={mainPic}
+        alt={`Certificato ${title}`}
+        class="card-img w-100 h-auto"
+      />
+    )}
     <div class="d-flex justify-content-around align-items-center mt-3">
       <button
         type="button"
         class="btn btn-primary"
         data-bs-toggle="modal"
-        data-bs-target={`#${category}-${id}-modal`}>Zoom</button
+        data-bs-target={`#${category}-${id}-modal`}
       >
+        Zoom
+      </button>
       <div
         class="modal fade"
         id={`${category}-${id}-modal`}
@@ -49,7 +49,8 @@ const { title, category, id, link, mainPic, imgs, eagerLoading } = Astro.props;
                 type="button"
                 class="btn-close mx-0"
                 data-bs-dismiss="modal"
-                aria-label="Close"></button>
+                aria-label="Close"
+              ></button>
             </div>
             <div class="modal-body">
               <div id={`${category}-${id}-carousel`} class="carousel slide">
@@ -61,17 +62,15 @@ const { title, category, id, link, mainPic, imgs, eagerLoading } = Astro.props;
                       alt={`Certificato ${title}`}
                     />
                   </div>
-                  {
-                    imgs.map((img) => (
-                      <div class="carousel-item">
-                        <Image
-                          src={img}
-                          class="d-block w-100 h-auto"
-                          alt={`Certificato ${title}`}
-                        />
-                      </div>
-                    ))
-                  }
+                  {imgs.map((img) => (
+                    <div class="carousel-item">
+                      <Image
+                        src={img}
+                        class="d-block w-100 h-auto"
+                        alt={`Certificato ${title}`}
+                      />
+                    </div>
+                  ))}
                 </div>
                 <button
                   class="carousel-control-prev"
@@ -79,7 +78,9 @@ const { title, category, id, link, mainPic, imgs, eagerLoading } = Astro.props;
                   data-bs-target={`#${category}-${id}-carousel`}
                   data-bs-slide="prev"
                 >
-                  <span class="carousel-control-prev-icon" aria-hidden="true"
+                  <span
+                    class="carousel-control-prev-icon"
+                    aria-hidden="true"
                   ></span>
                   <span class="visually-hidden">Precedente</span>
                 </button>
@@ -89,7 +90,9 @@ const { title, category, id, link, mainPic, imgs, eagerLoading } = Astro.props;
                   data-bs-target={`#${category}-${id}-carousel`}
                   data-bs-slide="next"
                 >
-                  <span class="carousel-control-next-icon" aria-hidden="true"
+                  <span
+                    class="carousel-control-next-icon"
+                    aria-hidden="true"
                   ></span>
                   <span class="visually-hidden">Prossimo</span>
                 </button>
@@ -98,18 +101,16 @@ const { title, category, id, link, mainPic, imgs, eagerLoading } = Astro.props;
           </div>
         </div>
       </div>
-      {
-        link && (
-          <a
-            href={link}
-            class="card-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Link
-          </a>
-        )
-      }
+      {link && (
+        <a
+          href={link}
+          class="card-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Link
+        </a>
+      )}
     </div>
   </div>
 </div>

@@ -2,9 +2,16 @@
 import "@/styles/style.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.min.css";
+
 import { pwaInfo } from "virtual:pwa-info";
 
+interface Props {
+  title: string;
+  description: string;
+}
+
 const { title, description } = Astro.props;
+
 let titleHTML = "";
 if (title != "Ivan Beltrame") {
   titleHTML = "Ivan Beltrame - " + title;
@@ -20,9 +27,8 @@ if (title != "Ivan Beltrame") {
   <link rel="prefetch" href="/contatti" />
   <link rel="preconnect" href="https://apps.ivanbeltrame.com" />
   <!-- Favicon -->
-  <link rel="icon" href="/img/touch/icon32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/img/touch/icon16.png" type="image/png" sizes="16x16">
-  <link rel="apple-touch-icon" href="/img/touch/icon512.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
   <!-- Metatags -->
   <title>{titleHTML}</title>
   <meta name="description" content={description} />
@@ -31,7 +37,7 @@ if (title != "Ivan Beltrame") {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Ivan Beltrame" />
   <meta name="theme-color" content="#0d6efd" />
-  { pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} /> }
+  {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
   <!-- OpenGraph -->
   <meta property="og:title" content={titleHTML} />
   <meta property="og:description" content={description} />

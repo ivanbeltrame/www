@@ -7,5 +7,7 @@ const { href, label, HTMLclass } = Astro.props;
   target="_blank"
   rel="noopener noreferrer"
   aria-label={label ? label : undefined}
-  class={HTMLclass ? HTMLclass : undefined}><slot /></a
+  class={HTMLclass ? HTMLclass : undefined}
 >
+  <slot />
+</a>

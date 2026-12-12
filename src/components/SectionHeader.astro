@@ -6,6 +6,7 @@ const { id } = Astro.props;
   <a
     href={`#${id}`}
     class="sectionLink link-dark link-underline link-underline-opacity-0"
-    ><slot /></a
   >
+    <slot />
+  </a>
 </h3>

@@ -1,6 +1,6 @@
 // @ts-check
+import { AstroPWAIntegration } from "@vite-pwa/astro";
 import { defineConfig } from "astro/config";
-import AstroPWA from "@vite-pwa/astro";
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,31 +20,19 @@ export default defineConfig({
     ],
   },
   integrations: [
-    AstroPWA({
+    AstroPWAIntegration({
       registerType: "autoUpdate",
-      workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,jpg}"],
-        navigateFallback: "/404",
-        runtimeCaching: [
-          {
-            urlPattern: ({ request }) => request.destination === "image",
-            handler: "CacheFirst",
-            options: {
-              cacheName: "images-cache",
-              expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
-              },
-            },
-          },
-        ],
+      generateSW: {
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
+        globIgnores: ["**/404.html"],
+        navigateFallback: null,
       },
       manifest: {
         name: "Ivan Beltrame",
         short_name: "Ivan Beltrame",
         description:
           "Il mio sito personale dove puoi trovare qualche fatto su di me, vedere i miei certificati e navigare sui miei siti",
-        start_url: "/?pwa=home",
+        start_url: "/",
         display: "standalone",
         background_color: "#fff",
         theme_color: "#0d6efd",
@@ -178,9 +166,6 @@ export default defineConfig({
         scope_extensions: [
           { origin: "https://*.ivanbeltrame.com", type: "origin" },
         ],
-      },
-      devOptions: {
-        enabled: true, // Enables service worker testing during `astro dev`
       },
     }),
   ],

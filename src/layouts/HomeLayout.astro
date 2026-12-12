@@ -14,7 +14,9 @@ import { Image } from "astro:assets";
     <Navbar />
     <div class="bg-primary-subtle text-center p-4 shadow-sm">
       <h2 class="fs-1 lh-base fw-bold">
-        Il mio sito,<br />il mio spazio
+        Il mio sito,
+        <br />
+        il mio spazio
       </h2>
     </div>
     <main class="px-5 my-4 mx-auto mainContent">
@@ -23,7 +25,10 @@ import { Image } from "astro:assets";
     <Footer />
     <div class="position-fixed bottom-0 end-0 p-3 text-center">
       <Toast id="instagramToast" title="Instagram">
-        <i slot="icon" class="bi bi-instagram fs-4 me-2" style="color: #bc2a8d;"
+        <i
+          slot="icon"
+          class="bi bi-instagram fs-4 me-2"
+          style="color: #bc2a8d;"
         ></i>
         Dai un'occhiata al mio profilo <b>Instagram</b>.<br />
         <a
@@ -31,8 +36,10 @@ import { Image } from "astro:assets";
           href="https://www.instagram.com/ivanbeltramee/"
           role="button"
           target="_blank"
-          rel="noopener noreferrer">Visita</a
+          rel="noopener noreferrer"
         >
+          Visita
+        </a>
       </Toast>
       <Toast id="ivanWeatherToast" title="IvanWeather">
         <Image
@@ -43,20 +50,25 @@ import { Image } from "astro:assets";
           style="width: 40px"
           inferSize
         />
-        Dai un'occhiata a IvanWeather, il mio progetto finale per CS50. <b
-          >Da oggi con la possibilità di vedere il meteo dei prossimi 5 giorni,
-          in scatti di 3 ore.</b
-        ><br />
+        Dai un'occhiata a IvanWeather, il mio progetto finale per CS50.{" "}
+        <b>
+          Da oggi con la possibilità di vedere il meteo dei prossimi 5 giorni,
+          in scatti di 3 ore.
+        </b>
+        <br />
         <a
           class="btn btn-primary mt-2"
           href="https://weather.ivanbeltrame.com"
           role="button"
           target="_blank"
-          rel="noopener noreferrer">Visita</a
+          rel="noopener noreferrer"
         >
+          Visita
+        </a>
       </Toast>
     </div>
-  </body><script>
+  </body>
+  <script>
     import { Toast } from "bootstrap";
 
     let month = new Date().getMonth() + 1;
